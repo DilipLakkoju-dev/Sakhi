@@ -10,6 +10,6 @@ Mowa I hope you know that you don't always have to have everything figured out. 
   //{ x: 4,  y: 40, width: 19, text: `Paragraph two. Middle left.` },
   //{ x: 4,  y: 70, width: 23, text: `AAAAAAA` },
   { x: 74, y: 8,  width: 23, text: `Inko vishayam. Ee relapse lantivi anni lite teesko. Dabbul bokka time bokka. Edaina unte msg karoww. Or VC. We go eat Dil Pasand some time. If ever you feel lost or close to relapse, just say "Mowa gadiki msg cheddam. Sigg less yedava edoka sollu esthaad" And for all the soul-sucking problems you've got, just like these seeds around the core, all you need to do is click! The closer to the core you click, the farther they fly.` },
-  { x: 30, y: 7,  width: 17, text: `You will never have to make yourself sound cheerful just to talk to me. I might not have a solution to everything, but I'll always make time to listen, sit with you through the difficult moments and remind you that you aren't alone. You are never a burden for needing a friend. I dont know when but 2027 lo kaluddam. ` },
+  { x: 30, y: 20,  width: 17, text: `You will never have to make yourself sound cheerful just to talk to me. I might not have a solution to everything, but I'll always make time to listen, sit with you through the difficult moments and remind you that you aren't alone. You are never a burden for needing a friend. I dont know when but 2027 lo kaluddam. ` },
   //{ x: 63, y: 76, width: 15, text: `Paragraph six. Bottom, between the stems.` },
 ];
