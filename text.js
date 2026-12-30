@@ -4,7 +4,9 @@
 window.TEXT_SIZE = 18; // bigger number = bigger letters
 
 window.PARAGRAPHS = [
-  { x: 4,  y: 8,  width: 23, text: `Paragraph one. Top left.` },
+  { x: 4,  y: 8,  width: 23, text: `Hey, Sakhi. ❤️
+
+I hope you know that you don't always have to have everything figured out. You don't have to wake up every morning feeling motivated, have a perfect study schedule, or convince yourself that everything is going to be alright. Some days will be beautiful, some will be frustrating, and some might just feel a little too long. That's okay. Please don't be scared of the difficult days or what tomorrow might bring. You don't have to fight every little battle in your head all by yourself. Take things slowly, breathe, and give yourself the same kindness you'd so effortlessly give someone you love.` },
   { x: 4,  y: 40, width: 19, text: `Paragraph two. Middle left.` },
   { x: 4,  y: 70, width: 23, text: `Paragraph three. Bottom left.` },
   { x: 74, y: 8,  width: 23, text: `Paragraph four. Top right.` },
