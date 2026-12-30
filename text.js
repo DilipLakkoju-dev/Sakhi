@@ -1,30 +1,13 @@
-// Your background text goes between the two backticks. Blank lines separate paragraphs.
-// Avoid using a backtick or ${ inside the text.
-window.BACKGROUND_TEXT = `
-For Sakhi, whenever the world gets a little too much.
+// One block per paragraph. x, y = top-left corner, width = how wide it may be.
+// All three are percentages of the screen: x 0 is the left edge, y 0 is the top.
+// Replace only the words between the backticks. Add or delete whole blocks as you like.
+window.TEXT_SIZE = 18; // bigger number = bigger letters
 
-Hey, Sakhi.
-I don't know what kind of day you've had, but if things feel a little too heavy right now, I hope you stay here for a minute. 
-Take a breath. You don't have to figure everything out today. You don't have to finish every chapter, get every answer right, or have your entire future planned out. 
-I know how much you're trying, even on the days when it doesn't feel like enough. 
-But please remember that a bad day doesn't make you a failure, a difficult exam doesn't define your capabilities, and taking a little time for yourself isn't falling behind. 
-You're allowed to slow down. You're allowed to have days when all you manage to do is get through the day. That counts too.
-
-================================================================
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-`;
+window.PARAGRAPHS = [
+  { x: 4,  y: 8,  width: 23, text: `Paragraph one. Top left.` },
+  { x: 4,  y: 40, width: 19, text: `Paragraph two. Middle left.` },
+  { x: 4,  y: 70, width: 23, text: `Paragraph three. Bottom left.` },
+  { x: 74, y: 8,  width: 23, text: `Paragraph four. Top right.` },
+  { x: 30, y: 7,  width: 17, text: `Paragraph five. Top middle.` },
+  { x: 63, y: 76, width: 15, text: `Paragraph six. Bottom, between the stems.` },
+];
