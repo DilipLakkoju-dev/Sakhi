@@ -78,12 +78,17 @@
     const [body, free, lines, still, back] = C.pools; lines.at = 0;
     const B = new Float32Array(1024 * 12); let nb = 0, built = 0, T = 0, view = null; const pick = (set) => idx[set[(rnd() * set.length) | 0]];
 
-    // Background text, taken from text.js. It flows down each column and repeats to fill the screen.
-    const textLayer = (text) => {
-      const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), u = H / 1000, fs = max(6, (opt.codeSize || 12.5) * u), lh = fs * 1.42;
-      g.font = fs + 'px "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace'; g.textBaseline = "top"; g.fillStyle = "#cfe0ff"; const cw = g.measureText("0").width, L = [];
-      for (const para of text.trim().split(/\n\s*\n/)) { let line = ""; for (const word of para.split(/\s+/)) for (const w of word.match(/.{1,44}/gu) || []) { if (line && (line + " " + w).length > 44) { L.push(line); line = w; } else line = line ? line + " " + w : w; } L.push(line, ""); }
-      let k = 0; for (let x = WU * 0.045 * u; x < W; x += cw * 50) for (let y = 20 * u; y < H; y += lh) g.fillText(L[k++ % L.length], x, y, cw * 44);
+    // Background text from text.js: each paragraph is drawn once, at its own place.
+    const textLayer = (list) => {
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), fs = max(11 * dpr, (window.TEXT_SIZE || 18) * H / 1000), lh = fs * 1.45, tall = W < H;
+      g.font = fs + 'px "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace'; g.textBaseline = "top"; g.fillStyle = "#cfe0ff";
+      let next = H * 0.03;
+      for (const p of list) {
+        // Upright phone screens are too narrow for the positions, so stack the paragraphs instead
+        const x = tall ? W * 0.06 : W * p.x / 100, max_w = tall ? W * 0.88 : W * p.width / 100; let y = tall ? next : H * p.y / 100;
+        for (const part of p.text.trim().split("\n")) { let line = ""; for (const w of part.split(/\s+/)) { const t = line ? line + " " + w : w; if (line && g.measureText(t).width > max_w) { g.fillText(line, x, y, max_w); y += lh; line = w; } else line = t; } g.fillText(line, x, y, max_w); y += lh; }
+        next = y + lh * 0.8;
+      }
       gl.bindTexture(gl.TEXTURE_2D, C.code); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); R.code = 1;
     };
     const R = { ok: true, W: WU, H: 1000, rnd, code: 0, soft: C.soft, glyph: C.glyph, small, spots: [[0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0]], sun: [-0.42, -0.50, 0.76], wind: [1, 0, 0], idx, HOT, MID, THIN,
@@ -111,8 +116,7 @@
       },
     };
     AW._shot = C.canvas;
-    const words = (window.BACKGROUND_TEXT || "").trim();
-    if (s.props.code !== false && words) textLayer(words);
+    if (s.props.code !== false && window.PARAGRAPHS) textLayer(window.PARAGRAPHS);
     return R;
   };
 })();
